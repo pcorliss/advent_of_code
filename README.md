@@ -8,5 +8,6 @@ My solutions to https://adventofcode.com/
 * 2021 Written in Go
 * 2024 Written in Python
 * 2025 Written in Elixir
+* 2026 Written in Python, one `day_<N>_<model>` directory per attempt
 
 All solutions were test-driven and yield the correct answers for my input.
