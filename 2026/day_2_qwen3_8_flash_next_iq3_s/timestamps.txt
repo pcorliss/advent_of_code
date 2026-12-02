@@ -1,0 +1,8 @@
+Advent of Code 2026 Day 2 - attempt timestamps (UTC / US Eastern)
+
+started          2026-12-02T13:30:42Z   2026-12-02T08:30:42-05:00
+part1_finished   2026-12-02T13:32:10Z   2026-12-02T08:32:10-05:00
+part2_finished   2026-12-02T13:34:49Z   2026-12-02T08:34:49-05:00
+to_part1         0:01:28
+to_part2         0:04:07
+part2_only       0:02:39
