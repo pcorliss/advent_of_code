@@ -28,7 +28,25 @@ def part1(input_text):
   return acc
 
 def part2(input_text):
-  return 0
+  acc = 0
+  cur_pos = "r"
+  chars = parse(input_text)
+
+  char_counts = {c: chars.count(c) for c in CHARS}
+
+  # Greedy approach always find the furthest color to travel to next
+  while max(char_counts.values()) > 0:
+    # Find the furthest color to travel to next
+    furthest_color = max(char_counts, key=lambda c: travel(cur_pos, c) if char_counts[c] > 0 else -1)
+    acc += travel(cur_pos, furthest_color)
+    cur_pos = furthest_color
+    char_counts[furthest_color] -= 1
+
+    # there's an optimization here where we could immediately just travel to
+    # the same color because that distance will always be maximal but this solution works as is.
+
+
+  return acc
 
 if __name__ == "__main__":
   with open(__file__.rsplit('/', 1)[0] + "/input.txt", 'r') as file:

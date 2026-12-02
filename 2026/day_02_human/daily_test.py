@@ -29,5 +29,8 @@ def test_part1(sample_data, sample_data_2, sample_data_3):
   assert part1(sample_data_2) == 30
   assert part1(sample_data_3) == 35
 
-# def test_part2(sample_data):
-#   assert part2(sample_data) == 193050
+def test_part2():
+  assert part2("rybryb") == 32
+  assert part2("vrvbvg") == 33
+  assert part2("groovyyoyo") == 55
+  assert part2("roygbvroygbvroygbv") == 103
