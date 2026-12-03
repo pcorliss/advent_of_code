@@ -1,0 +1,62 @@
+import pytest
+from daily import *
+
+@pytest.fixture
+def sample_data():
+  return """
+#.###
+.##.#
+##.##
+.#.#.
+.##.#
+"""
+
+@pytest.fixture
+def sample_data_2():
+  return """
+#.#.#
+.....
+#.#.#
+.....
+#.#.#
+"""
+
+@pytest.fixture
+def sample_data_3():
+  return """
+#####
+#####
+#####
+#####
+#####
+"""
+
+
+@pytest.fixture
+def parsed_data(sample_data):
+  return parse(sample_data)
+
+def test_parse(sample_data):
+  grid, sparse_grid = parse(sample_data)
+
+  assert grid[0][0] == True
+  assert grid[4][0] == False
+  assert grid[4][4] == True
+  assert len(grid) == 5
+  assert len(grid[0]) == 5
+
+  assert (0, 0) in sparse_grid
+  assert (0, 4) not in sparse_grid
+  assert (4, 4) in sparse_grid
+
+
+def test_part1(sample_data, sample_data_2, sample_data_3):
+  assert part1(sample_data) == 1
+  assert part1(sample_data_2) == 5
+  assert part1(sample_data_3) == 30
+
+# def test_part2():
+#   assert part2("rybryb") == 32
+#   assert part2("vrvbvg") == 33
+#   assert part2("groovyyoyo") == 55
+#   assert part2("roygbvroygbvroygbv") == 103
