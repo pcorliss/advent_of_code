@@ -1,0 +1,7 @@
+started: 2026-12-04T13:06:46Z  (Fri Dec 4 08:06:46 EST)
+part1_solved_at: 2026-12-04T13:09:00Z
+part1_submitted_at: 2026-12-04T13:09:35Z  (accepted; Part Two unlocked)
+part2_solved_at: 2026-12-04T13:13Z
+part2_submitted_at: 2026-12-04T13:14:50Z  (accepted)
+elapsed_to_part1: ~2m49s from started to accepted submission
+elapsed_to_part2: ~8m04s from started to accepted submission
