@@ -31,6 +31,56 @@ def sample_data_3():
 #####
 """
 
+# These maps each contain 6 squares (four small squares, a medium square, and a large square):
+
+@pytest.fixture
+def sample_data_4():
+  return """
+#..#..#
+.......
+.......
+#..#..#
+.......
+.......
+#..#..#
+"""
+
+@pytest.fixture
+def sample_data_5():
+  return """
+..#....
+....#..
+.#....#
+...#...
+#....#.
+..#....
+....#..
+"""
+
+# This map contains 5 squares:
+@pytest.fixture
+def sample_data_6():
+  return """
+#.###
+.##.#
+##.##
+.#.#.
+.##.#
+"""
+
+# This map contains 196 squares:
+@pytest.fixture
+def sample_data_7():
+  return """
+#######
+#######
+#######
+#######
+#######
+#######
+#######
+"""
+
 
 @pytest.fixture
 def parsed_data(sample_data):
@@ -55,8 +105,8 @@ def test_part1(sample_data, sample_data_2, sample_data_3):
   assert part1(sample_data_2) == 5
   assert part1(sample_data_3) == 30
 
-# def test_part2():
-#   assert part2("rybryb") == 32
-#   assert part2("vrvbvg") == 33
-#   assert part2("groovyyoyo") == 55
-#   assert part2("roygbvroygbvroygbv") == 103
+def test_part2(sample_data_4, sample_data_5, sample_data_6, sample_data_7):
+  assert part2(sample_data_4) == 6
+  assert part2(sample_data_5) == 6
+  assert part2(sample_data_6) == 5
+  assert part2(sample_data_7) == 196

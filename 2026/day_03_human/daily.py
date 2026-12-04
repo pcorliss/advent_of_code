@@ -40,7 +40,26 @@ def count_point_sqaure(point, sparse_grid, box_dim):
       acc += 1
 
   return acc
-  
+
+# Rotations
+# a -> b (x, y) - Should already be verified
+# b -> c (-y, x)
+# c -> d (-x, -y)
+# d -> a (y, -x) - Does this matter? it should be true without checking
+
+# Rotations
+# a -> b (x, y) - Should already be verified
+# a -> c (x - y, x + y) - Check this
+# a -> d (-y, x)
+
+
+def rotated_square(point, delta, sparse_grid):
+  x, y = point
+  d_x, d_y = delta
+  return (
+    (x + d_x - d_y, y + d_x + d_y) in sparse_grid
+    and (x - d_y, y + d_x) in sparse_grid
+  )
 
 def part1(input_text):
   grid, sparse_grid = parse(input_text)
@@ -53,8 +72,22 @@ def part1(input_text):
   return acc
 
 def part2(input_text):
+  _, sparse_grid = parse(input_text)
+
   acc = 0
-  return acc
+
+  for point_a in sparse_grid:
+    for point_b in sparse_grid:
+      if point_a == point_b:
+        continue
+
+      delta = (point_b[0] - point_a[0], point_b[1] - point_a[1])
+      if rotated_square(point_a, delta, sparse_grid):
+        # print(f"Found square: {point_a}, {point_b}")
+        acc += 1
+
+  # This is gross and inefficient but removing duplicates is harder than just dividing by 4
+  return acc / 4
 
 if __name__ == "__main__":
   with open(__file__.rsplit('/', 1)[0] + "/input.txt", 'r') as file:
