@@ -4,43 +4,47 @@ import sys
 def parse(input_text):
   return input_text.strip().splitlines()
 
-def repeated_chars(s):
-  if len(s) <= 1:
+# Ideas for part 2:
+# Could we reduce the space by calculating minimum sizes?
+# Chunk it up and check for collisions?
+# For each valid size we could check the veritcal slices to see if all the chars match
+# And if they don't we drop it.
+# Once we find one that works, we don't even have to produce the chars, we just return the length
+# We'll still trim it
+
+def valid_chunking(s, n):
+  chunks = [s[i:i + n] for i in range(0, len(s), n)]
+  # print(f"  Chunks: {chunks}")
+  for chunk_idx in range(0, len(chunks[0])):
+    # This could be more efficient if we short-circuited
+    char_set = set(chunk[chunk_idx] for chunk in chunks if len(chunk) > chunk_idx and chunk[chunk_idx] != '?')
+    # print(f"    char_set: {char_set}")
+    if len(char_set) > 1:
+      return False
+
+  return True
+
+def fast_solver(s):
+  trimmed = s.strip('?')
+
+  if len(trimmed) <= 1:
     return 1
 
-  # print(f"repeated_chars: {s}")
-  for n in range(1, len(s)):
-    chunks = [s[i:i + n] for i in range(0, len(s), n)]
-    # print(f"  n={n}, chunks={chunks}")
-    if all(chunks[0].startswith(chunk) for chunk in chunks):
-      # print(f"  Found repeated pattern of length {n}: {chunks[0]}")
+  # print("fast_solver:", s)
+  for n in range(1, len(trimmed)):
+    if valid_chunking(trimmed, n):
       return n
 
-  # print(f"  No repeated pattern found, returning length of string: {len(s)}")
-  return len(s)
-
-def recurse(s, potential_chars):
-  if '?' in s:
-    # Replace each '?' with each potential character and recursively call
-    min_len = len(s)
-    for char in potential_chars:
-      new_s = s.replace('?', char, 1)
-      min_len = min(min_len, recurse(new_s, potential_chars))
-    return min_len
-
-  return repeated_chars(s)
-
-def min_string(s):
-  trimmed = s.strip('?')
-  chars = set(c for c in trimmed if c != '?')
-  return recurse(trimmed, chars)
+  return len(trimmed)
 
 def part1(input_text):
   barcodes = parse(input_text)
-  return sum(min_string(barcode) for barcode in barcodes)
+  return sum(fast_solver(barcode) for barcode in barcodes)
 
 def part2(input_text):
-  return 0
+  barcode = ''.join(parse(input_text))
+  return fast_solver(barcode)
+
 
 if __name__ == "__main__":
   with open(__file__.rsplit('/', 1)[0] + "/input.txt", 'r') as file:

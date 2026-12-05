@@ -1,4 +1,6 @@
 import pytest
+import time
+
 from daily import *
 
 @pytest.fixture
@@ -13,6 +15,25 @@ o??v???y
 """
 
 @pytest.fixture
+def sameple_data_2():
+  return """
+rro??
+?g
+?g???
+??r?????
+??g?
+??
+yy?v?o
+???v
+b?g??
+?y??v?or
+????r?o
+??
+?????
+?r??v?r
+"""
+
+@pytest.fixture
 def parsed_data(sample_data):
   return parse(sample_data)
 
@@ -24,26 +45,18 @@ def test_parse(sample_data):
   assert barcodes[1] == "?rv"
   assert barcodes[5] == "???"
 
-def test_repeated_chars():
-  assert repeated_chars("rgbrgbrgbr") == 3
-  assert repeated_chars("rv") == 2
-  assert repeated_chars("ooyvoooy") == 5
-  assert repeated_chars("bgrv") == 4
-  assert repeated_chars("b") == 1
-  assert repeated_chars("") == 1
-  assert repeated_chars("yy") == 1
-
-def test_min_string():
-  assert min_string("rgbrgbrgbr") == 3
-  assert min_string("?rv") == 2
-  assert min_string("o??v???y") == 5
-  assert min_string("??bg?v??") == 4
-  assert min_string("??b?????") == 1
-  assert min_string("???") == 1
-  assert min_string("?yy") == 1
-
 def test_part1(sample_data):
   assert part1(sample_data) == 16
 
-def test_part2(sample_data):
-  assert part2(sample_data) == 0
+def test_fast_solver():
+  assert fast_solver("rgbrgbrgbr") == 3
+  assert fast_solver("?rv") == 2
+  assert fast_solver("o??v???y") == 5
+  assert fast_solver("??bg?v??") == 4
+  assert fast_solver("??b?????") == 1
+  assert fast_solver("???") == 1
+  assert fast_solver("?yy") == 1
+
+@pytest.mark.timeout(2)
+def test_part2(sameple_data_2):
+  assert part2(sameple_data_2) == 16
