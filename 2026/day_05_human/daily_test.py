@@ -54,8 +54,12 @@ def test_apply_op():
   assert apply_op(173, ["oct"]) == 255
   assert apply_op(255, ["bksp"]) == 25
 
+def test_apply_op_four_digit_limit():
+  assert apply_op(999, [9]) == 9999
+  assert apply_op(9999, [9]) == 9999
+
 def test_part1(sample_data):
   assert part1(sample_data) == 4268
 
 def test_part2(sample_data):
-  assert part2(sample_data) == 0
+  assert part2(sample_data) == 35332647

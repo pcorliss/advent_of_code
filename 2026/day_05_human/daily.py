@@ -35,19 +35,25 @@ def append_digit(n, d):
   return n * 10 + d
 
 def apply_op(n, op):
+  new_num = 0
   match op[0]:
     case "*":
-      return n * op[1]
+      new_num = n * op[1]
     case "/":
-      return n // op[1]
+      new_num = n // op[1]
     case "->":
-      return replace_digit(n, op[1], op[2])
+      new_num = replace_digit(n, op[1], op[2])
     case "oct":
-      return octal(n)
+      new_num = octal(n)
     case "bksp":
-      return backspace(n)
+      new_num = backspace(n)
     case _:
-      return append_digit(n, op[0])
+      new_num = append_digit(n, op[0])
+
+  if new_num > 9999:
+    return n
+
+  return new_num
 
 def button_press(buttons, nums):
   new_nums = set(nums)
@@ -67,7 +73,16 @@ def part1(input_text):
 
 
 def part2(input_text):
-  return 0
+  buttons = parse(input_text)
+  nums = set([0])
+  for i in range(100):
+    new_nums = button_press(buttons, nums)
+    if len(new_nums) == len(nums):
+      print(f"Breaking after {i} iterations")
+      return sum(new_nums)
+    nums = new_nums
+
+  return sum(nums)
 
 if __name__ == "__main__":
   with open(__file__.rsplit('/', 1)[0] + "/input.txt", 'r') as file:
