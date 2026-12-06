@@ -121,15 +121,9 @@ def triangulate(light, points, connections):
           y = p_y + dy
           if (x, y) in grid:
             grid[(x, y)] += 1 
-            # if grid[(x, y)] >= 3:
-            #   return (x, y)
           else:
             grid[(x, y)] = 1
 
-  # print(f"Grid: {grid}")
-  # grid[a[1]] = 'a'
-  # grid[b[1]] = 'b'
-  # grid[c[1]] = 'c'
   print_grid(grid, points)
 
   candidate_points = set()
@@ -187,15 +181,6 @@ def make_a_box(upper_left, corners, size):
 def part2(input_text, light, a, b, c):
   connections = parse(input_text)
   corns = corners(connections)
-  # center = find_center(connections)
-
-  # print(f"Center Distance: {distance(center, light, connections)}")
-  # for corn in corns:
-  #   print(f"Corner Distance: {distance(light, corn, connections)}")
-
-  # print(f"A (1) {a[1]} Dist: {distance(light, a[0], connections)}")
-  # print(f"B (2) {b[1]} Dist: {distance(light, b[0], connections)}")
-  # print(f"C (3) {c[1]} Dist: {distance(light, c[0], connections)}")
 
   corn_map = []
   upper_left_corn = None
@@ -212,18 +197,6 @@ def part2(input_text, light, a, b, c):
   size = int(math.sqrt(len(connections)))
   corner_coord = make_a_box(upper_left_corn, corn_map, size)
   print(f"Found Corner: {corner_coord}")
-    # with this I at least know a general orientation/quadrant for each corner
-    # and their relationship with each other.
-    # with some math I think I could exclude candidate values that were too close to one another
-    # I do know it's a square though, so I could gen squares I think.
-    # would things be better if I had a fourth point?
-
-  # print()
-  # print("Center")
-  # triangulate(find_center(connections), [a,b,c,(2026, (38,52))], connections)
-  # candidates = triangulate(find_center(connections), [a,b,c], connections)
-  # print(f"Candidates: {candidates}")
-  # print()
 
   return triangulate(light, [a, b, c, corner_coord], connections) 
   return -1
