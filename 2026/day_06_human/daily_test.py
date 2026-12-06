@@ -45,5 +45,10 @@ def test_find_center(parsed_data):
 def test_part1(sample_data):
   assert part1(sample_data) == 6
 
-def test_part2(sample_data):
-  assert part2(sample_data) == 0
+# def test_part2(sample_data):
+#   # In the above example, if you were to instead place
+#   # the light with ID 1 at 11,20,
+#   # place the light with ID 2 at 10,22,
+#   # and place the light with ID 3 at 12,20,
+#   # then the light with ID 7 would end up at coordinates 12,22.
+#   assert part2(sample_data, 7, (1,(11,20)),(2,(10,22)),(3,(12,20))) == (12,22)
